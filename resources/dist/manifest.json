@@ -1,0 +1,66 @@
+{
+  "_TsLogo-yWt7Xy8L.js": {
+    "file": "assets/TsLogo-yWt7Xy8L.js",
+    "name": "TsLogo"
+  },
+  "_card-jpVE4PFB.js": {
+    "file": "assets/card-jpVE4PFB.js",
+    "name": "card",
+    "imports": [
+      "_TsLogo-yWt7Xy8L.js"
+    ]
+  },
+  "_fluid-type-CjRanXvi.js": {
+    "file": "assets/fluid-type-CjRanXvi.js",
+    "name": "fluid-type",
+    "imports": [
+      "_TsLogo-yWt7Xy8L.js"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-z_NXvP0Q.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BvRk9kiK.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/home.tsx": {
+    "file": "assets/home-Cp3tOspG.js",
+    "name": "home",
+    "src": "resources/js/home.tsx",
+    "isEntry": true,
+    "imports": [
+      "_TsLogo-yWt7Xy8L.js",
+      "_fluid-type-CjRanXvi.js"
+    ]
+  },
+  "resources/js/login.tsx": {
+    "file": "assets/login-Dvzt0ScZ.js",
+    "name": "login",
+    "src": "resources/js/login.tsx",
+    "isEntry": true,
+    "imports": [
+      "_TsLogo-yWt7Xy8L.js",
+      "_card-jpVE4PFB.js"
+    ]
+  },
+  "resources/js/playground.tsx": {
+    "file": "assets/playground-B1rvUZgO.js",
+    "name": "playground",
+    "src": "resources/js/playground.tsx",
+    "isEntry": true,
+    "imports": [
+      "_TsLogo-yWt7Xy8L.js",
+      "_card-jpVE4PFB.js",
+      "_fluid-type-CjRanXvi.js"
+    ]
+  }
+}

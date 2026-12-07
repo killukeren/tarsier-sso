@@ -1,0 +1,25 @@
+{
+    "name": "faizdevs/tarsier-sso",
+    "description": "Zero-Trust OAuth 2.1 & OIDC SSO package for Laravel with DPoP, PAR + PKCE, Phantom Tokens, Rotating Refresh Tokens, Pairwise IDs, and FIDO2 Passkeys.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^12.0|^13.0",
+        "lcobucci/jwt": "^5.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "TarsierSso\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "TarsierSso\\TarsierSsoServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
