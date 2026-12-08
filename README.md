@@ -15,6 +15,23 @@ Zero-Trust OAuth 2.1 & OIDC Single Sign-On package for Laravel. Designed to elim
 - **Anti-Race Condition** — Authorization code exchange, PAR consumption, and refresh rotation are wrapped in `DB::transaction()` + `lockForUpdate()`.
 - **FIDO2 / WebAuthn Passkeys & Idle Auto-Logout** — Passwordless biometric login and configurable idle session timeout (`TARSIER_IDLE_TIMEOUT_MINUTES`).
 
+## Architecture & Flow
+
+```mermaid
+flowchart TD
+    A["Client App A (EC P-256 + PKCE)"] -->|"1. POST /api/oauth/par + DPoP"| B["TarsierSSO PAR Vault"]
+    B -->|"2. request_uri (180s TTL)"| A
+    A -->|"3. GET /oauth/authorize"| C{"Active SSO Session?"}
+    C -->|"No"| D["/login (Email or FIDO2 Passkey)"]
+    D -->|"Create SsoSession Cookie"| E["DB::transaction + lockForUpdate"]
+    C -->|"Yes (Silent SSO)"| E
+    E -->|"4. Redirect ?code=..."| A
+    A -->|"5. POST /api/oauth/token + DPoP + code_verifier"| F["Opaque sso_at_... + Rotating sso_rt_..."]
+    F -->|"6. Authorization: DPoP sso_at_..."| G["API Gateway"]
+    G -->|"7. POST /api/oauth/introspect"| H["60s Internal JWT + Pairwise sub (PPID)"]
+    H -->|"8. Forward Verified Request"| I["Internal Microservices"]
+```
+
 ## Requirements
 
 - PHP `^8.3`
