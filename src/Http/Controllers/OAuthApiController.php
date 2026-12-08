@@ -68,14 +68,14 @@ class OAuthApiController extends Controller
             'code_challenge' => $validated['code_challenge'],
             'code_challenge_method' => $validated['code_challenge_method'] ?? 'S256',
             'dpop_jkt' => $dpopJkt,
-            'expires_at' => now()->addSeconds(60),
+            'expires_at' => now()->addSeconds(180),
         ]);
 
         $this->riskService->log('par_created', $request, clientId: $client->client_id);
 
         return response()->json([
             'request_uri' => $requestUri,
-            'expires_in' => 60,
+            'expires_in' => 180,
         ], 201);
     }
 
