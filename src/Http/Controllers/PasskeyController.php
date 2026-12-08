@@ -2,13 +2,14 @@
 
 namespace TarsierSso\Http\Controllers;
 
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use TarsierSso\Models\SsoSession;
 use TarsierSso\Models\WebauthnCredential;
 use TarsierSso\Services\AdaptiveRiskService;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class PasskeyController extends Controller
 {
@@ -105,7 +106,7 @@ class PasskeyController extends Controller
 
         $allowCredentials = [];
         $email = trim((string) $request->input('email', ''));
-        $userModel = config('tarsier.user_model', \App\Models\User::class);
+        $userModel = config('tarsier.user_model', User::class);
         if ($email !== '' && ($user = $userModel::where('email', $email)->first())) {
             $allowCredentials = WebauthnCredential::where('user_id', $user->id)
                 ->pluck('credential_id')

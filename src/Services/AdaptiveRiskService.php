@@ -2,9 +2,9 @@
 
 namespace TarsierSso\Services;
 
+use Illuminate\Http\Request;
 use TarsierSso\Models\SsoAuditLog;
 use TarsierSso\Models\SsoSession;
-use Illuminate\Http\Request;
 
 class AdaptiveRiskService
 {

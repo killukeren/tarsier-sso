@@ -2,14 +2,14 @@
 
 namespace TarsierSso\Services;
 
-use TarsierSso\Models\SsoSession;
-use TarsierSso\Models\SsoTokenFamily;
 use DateTimeImmutable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
+use TarsierSso\Models\SsoSession;
+use TarsierSso\Models\SsoTokenFamily;
 
 class PhantomTokenService
 {

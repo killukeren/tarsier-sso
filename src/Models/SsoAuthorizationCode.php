@@ -2,6 +2,7 @@
 
 namespace TarsierSso\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -37,7 +38,7 @@ class SsoAuthorizationCode extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(config('tarsier.user_model', \App\Models\User::class));
+        return $this->belongsTo(config('tarsier.user_model', User::class));
     }
 
     public function isValid(): bool

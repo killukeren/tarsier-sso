@@ -1,9 +1,12 @@
 <?php
 
-return [
-    'user_model' => env('TARSIER_USER_MODEL', \App\Models\User::class),
+use App\Models\User;
+use TarsierSso\Models\SsoClient;
 
-    'client_model' => env('TARSIER_CLIENT_MODEL', \TarsierSso\Models\SsoClient::class),
+return [
+    'user_model' => env('TARSIER_USER_MODEL', User::class),
+
+    'client_model' => env('TARSIER_CLIENT_MODEL', SsoClient::class),
 
     'access_token_ttl' => (int) env('TARSIER_ACCESS_TTL', 300),
 

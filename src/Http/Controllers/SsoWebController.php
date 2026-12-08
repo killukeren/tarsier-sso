@@ -2,17 +2,17 @@
 
 namespace TarsierSso\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use TarsierSso\Models\SsoAuthorizationCode;
 use TarsierSso\Models\SsoParRequest;
 use TarsierSso\Models\SsoSession;
 use TarsierSso\Services\AdaptiveRiskService;
 use TarsierSso\Services\PhantomTokenService;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class SsoWebController extends Controller
 {

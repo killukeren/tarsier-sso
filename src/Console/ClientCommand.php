@@ -4,6 +4,7 @@ namespace TarsierSso\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
+use TarsierSso\Models\SsoClient;
 
 class ClientCommand extends Command
 {
@@ -19,7 +20,7 @@ class ClientCommand extends Command
 
     public function handle(): int
     {
-        $clientModel = config('tarsier.client_model', \TarsierSso\Models\SsoClient::class);
+        $clientModel = config('tarsier.client_model', SsoClient::class);
 
         if (! class_exists($clientModel)) {
             $this->components->error("Model [$clientModel] tidak ditemukan.");

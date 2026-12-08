@@ -2,6 +2,7 @@
 
 namespace TarsierSso\Console;
 
+use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
 
@@ -16,7 +17,7 @@ class UserCommand extends Command
 
     public function handle(): int
     {
-        $userModel = config('tarsier.user_model', \App\Models\User::class);
+        $userModel = config('tarsier.user_model', User::class);
 
         if (! class_exists($userModel)) {
             $this->components->error("Model [$userModel] tidak ditemukan.");

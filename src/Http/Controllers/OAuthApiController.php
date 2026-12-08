@@ -2,7 +2,12 @@
 
 namespace TarsierSso\Http\Controllers;
 
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use TarsierSso\Models\SsoAuthorizationCode;
 use TarsierSso\Models\SsoClient;
 use TarsierSso\Models\SsoParRequest;
@@ -12,10 +17,6 @@ use TarsierSso\Services\AdaptiveRiskService;
 use TarsierSso\Services\DpopVerifierService;
 use TarsierSso\Services\PhantomTokenService;
 use TarsierSso\Support\Base64Url;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Throwable;
 
 class OAuthApiController extends Controller
@@ -160,7 +161,7 @@ class OAuthApiController extends Controller
         }
 
         $session = SsoSession::find($info['session_id']);
-        $userModel = config('tarsier.user_model', \App\Models\User::class);
+        $userModel = config('tarsier.user_model', User::class);
         $user = $session ? $userModel::find($session->user_id) : null;
 
         if (! $user) {
